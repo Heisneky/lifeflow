@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เส้นทางอิสระ — เกมการเงิน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Sarabun:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== หน้าแรก: สร้าง/เข้าห้อง ===================== -->
+  <section id="screen-home" class="screen active">
+    <div class="home-box pixel-panel">
+      <h1 class="game-title">เส้นทางอิสระ</h1>
+      <p class="game-subtitle">เกมกระดานการเงิน · สู่อิสรภาพทางการเงิน</p>
+
+      <div class="home-field">
+        <label>ชื่อผู้เล่น</label>
+        <input id="input-name" maxlength="20" placeholder="ใส่ชื่อของคุณ" />
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-create" class="pixel-btn primary">สร้างห้องใหม่ (เป็น Host)</button>
+        <div class="home-join">
+          <input id="input-code" maxlength="6" inputmode="numeric" placeholder="รหัสห้อง 6 หลัก" />
+          <button id="btn-join" class="pixel-btn">เข้าร่วม</button>
+        </div>
+      </div>
+
+      <p id="home-error" class="error-text"></p>
+    </div>
+  </section>
+
+  <!-- ===================== ห้องรอ (Lobby) ===================== -->
+  <section id="screen-lobby" class="screen">
+    <div class="lobby-box pixel-panel">
+      <h2>ห้องรอผู้เล่น</h2>
+      <div class="room-code-display">
+        รหัสห้อง: <span id="lobby-code">------</span>
+        <button id="btn-copy-code" class="pixel-btn tiny">คัดลอก</button>
+      </div>
+
+      <div class="lobby-grid">
+        <div class="lobby-players">
+          <h3>ผู้เล่น (<span id="player-count">0</span>/8)</h3>
+          <ul id="player-list"></ul>
+        </div>
+
+        <div class="lobby-settings">
+          <h3>ตั้งค่า (Host เท่านั้น)</h3>
+          <div class="setting-row">
+            <label>โหมดเลือกอาชีพ</label>
+            <select id="career-mode">
+              <option value="choose">ให้ผู้เล่นเลือกเอง</option>
+              <option value="random">สุ่มอาชีพให้</option>
+            </select>
+          </div>
+          <p class="hint">ต้องมีผู้เล่นอย่างน้อย 2 คนจึงเริ่มได้</p>
+          <button id="btn-start" class="pixel-btn primary" disabled>เริ่มเกม</button>
+          <p id="lobby-status" class="hint"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== เลือกอาชีพ ===================== -->
+  <section id="screen-career" class="screen">
+    <div class="career-box pixel-panel">
+      <h2>เลือกอาชีพของคุณ</h2>
+      <div id="career-grid" class="career-grid"></div>
+      <p id="career-status" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- ===================== หน้าโชว์ผู้เล่น+อาชีพ ===================== -->
+  <section id="screen-reveal" class="screen">
+    <div class="reveal-box pixel-panel">
+      <h2>ผู้เล่นและอาชีพ</h2>
+      <p class="hint">ตรวจดูอาชีพของทุกคนก่อนเริ่มเกม</p>
+      <div id="reveal-grid" class="reveal-grid"></div>
+      <button id="btn-begin" class="pixel-btn primary">เริ่มเกม</button>
+      <p id="reveal-status" class="hint"></p>
+    </div>
+  </section>
+
+  <!-- ===================== หน้าเกมหลัก ===================== -->
+  <section id="screen-game" class="screen">
+
+    <!-- กระดาน 3D -->
+    <canvas id="board-canvas"></canvas>
+
+    <!-- การ์ดข้อมูลห้อง (บนซ้าย) -->
+    <div id="room-card" class="room-card">
+      <div class="room-card-head">เส้นทางอิสระ ✨</div>
+      <div class="room-card-body">
+        <div>ROOM: <b id="room-card-code">------</b></div>
+        <div>ผู้เล่น: <b id="room-card-count">0</b>/8</div>
+      </div>
+    </div>
+
+    <!-- แถบประกาศด้านบน -->
+    <div id="announce-bar" class="announce-bar">
+      <span id="announce-text">ยินดีต้อนรับสู่ เส้นทางอิสระ</span>
+    </div>
+
+    <!-- แถบสถานะเทิร์นด้านบนซ้าย -->
+    <div id="turn-banner" class="turn-banner">
+      <span id="turn-label">รอเริ่มเกม...</span>
+    </div>
+
+    <!-- ปุ่มเปิด/ปิด panel -->
+    <div class="hud-buttons">
+      <button id="btn-toggle-finance" class="pixel-btn small">💰 การเงิน</button>
+      <button id="btn-toggle-players" class="pixel-btn small">👥 ผู้เล่น</button>
+      <button id="btn-toggle-log" class="pixel-btn small">📜 ประวัติ</button>
+      <button id="btn-toggle-chat" class="pixel-btn small">💬 แชท</button>
+    </div>
+
+    <!-- แผงควบคุมเทิร์น (ล่างกลาง) -->
+    <div id="control-bar" class="control-bar">
+      <div id="turn-foot" class="turn-foot">รอเริ่มเกม...</div>
+      <button id="btn-roll" class="pixel-btn primary big">🎲 ทอยลูกเต๋า</button>
+      <button id="btn-end-turn" class="pixel-btn">จบเทิร์น</button>
+      <button id="btn-loan" class="pixel-btn">💵 ปล่อยกู้</button>
+      <button id="btn-announce" class="pixel-btn">📢 ประกาศ</button>
+      <div id="dice-result" class="dice-result"></div>
+    </div>
+
+    <!-- ลูกเต๋า 3D overlay -->
+    <div id="dice-overlay" class="dice-overlay hidden">
+      <canvas id="dice-canvas"></canvas>
+    </div>
+
+    <!-- แผงการเงิน (ขวา) -->
+    <aside id="finance-panel" class="side-panel right hidden">
+      <div class="panel-head">
+        <h3>งบการเงินของฉัน</h3>
+        <button class="panel-close" data-close="finance-panel">✕</button>
+      </div>
+      <div id="finance-body" class="panel-body"></div>
+    </aside>
+
+    <!-- แผงดูสถานะผู้เล่นทุกคน (ซ้าย) -->
+    <aside id="players-panel" class="side-panel left hidden">
+      <div class="panel-head">
+        <h3>ผู้เล่นทั้งหมด</h3>
+        <button class="panel-close" data-close="players-panel">✕</button>
+      </div>
+      <div id="players-body" class="panel-body"></div>
+    </aside>
+
+    <!-- แผง log/ประวัติ (ซ้าย) -->
+    <aside id="log-panel" class="side-panel left hidden">
+      <div class="panel-head">
+        <h3>ประวัติการเล่น</h3>
+        <button class="panel-close" data-close="log-panel">✕</button>
+      </div>
+      <div id="log-body" class="panel-body"></div>
+    </aside>
+
+    <!-- แชท/ประกาศ (ล่างขวา) -->
+    <aside id="chat-panel" class="side-panel chat hidden">
+      <div class="panel-head">
+        <h3>แชท</h3>
+        <button class="panel-close" data-close="chat-panel">✕</button>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="chat-input-row">
+        <input id="chat-input" maxlength="300" placeholder="พิมพ์ข้อความ..." />
+        <button id="btn-send-chat" class="pixel-btn tiny">ส่ง</button>
+      </div>
+      <div id="host-broadcast-row" class="chat-input-row hidden">
+        <input id="broadcast-input" maxlength="200" placeholder="ประกาศจาก Host..." />
+        <button id="btn-broadcast" class="pixel-btn tiny primary">ประกาศ</button>
+      </div>
+    </aside>
+
+    <!-- log ย่อด้านล่าง (ไหลล่าสุด) -->
+    <div id="mini-log" class="mini-log"></div>
+  </section>
+
+  <!-- ===================== Modal กลาง (การ์ด/ดีล/ยืนยัน) ===================== -->
+  <div id="modal-root" class="modal-root hidden">
+    <div class="modal-backdrop"></div>
+    <div id="modal-card" class="modal-card pixel-panel"></div>
+  </div>
+
+  <!-- ===================== Scripts ===================== -->
+  <!-- Three.js (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- โมดูลเกม (โหลดตามลำดับ; main.js ปิดท้าย) -->
+  <script src="js/network.js"></script>
+  <script src="js/log.js"></script>
+  <script src="js/cards.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

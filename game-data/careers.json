@@ -1,0 +1,127 @@
+{
+  "_comment": "อาชีพทั้ง 8 — ตัวเลขเป็นบาท/เดือน. game.js จะคำนวณ totalExpense และ cashflow จากค่าเหล่านี้. perChild = ค่าเลี้ยงดูต่อบุตร 1 คน/เดือน. children เริ่มที่ 0 (เพิ่มได้จากการ์ดเหตุการณ์ชีวิต)",
+  "_expenseKeys": {
+    "tax": "ภาษี",
+    "home": "ค่าผ่อนบ้าน",
+    "car": "ค่าผ่อนรถ",
+    "creditCard": "บัตรเครดิต",
+    "living": "ค่ากินอยู่ทั่วไป",
+    "other": "ค่าใช้จ่ายอื่น ๆ"
+  },
+  "_liabilityKeys": {
+    "homeLoan": "เงินกู้บ้าน",
+    "carLoan": "เงินกู้รถ",
+    "creditCard": "หนี้บัตรเครดิต",
+    "studentLoan": "กยศ./กู้เรียน"
+  },
+  "careers": [
+    {
+      "id": "doctor",
+      "name": "หมอ",
+      "nameEn": "Doctor",
+      "image": "assets/characters/doctor.png",
+      "color": "#e74c3c",
+      "desc": "รายได้สูงสุด แต่ภาระหนี้และค่าใช้จ่ายก็หนักที่สุด หนทางสู่อิสรภาพต้องอาศัยวินัยลงทุน",
+      "salary": 120000,
+      "expenses": { "tax": 30000, "home": 18000, "car": 9000, "creditCard": 4000, "living": 22000, "other": 6000 },
+      "perChild": 6000,
+      "liabilities": { "homeLoan": 3600000, "carLoan": 700000, "creditCard": 120000, "studentLoan": 500000 },
+      "startCash": 25000
+    },
+    {
+      "id": "engineer",
+      "name": "วิศวกร",
+      "nameEn": "Engineer",
+      "image": "assets/characters/engineer.png",
+      "color": "#f39c12",
+      "desc": "รายได้ดี มั่นคง ค่าใช้จ่ายปานกลาง เหมาะกับการค่อย ๆ สะสมสินทรัพย์",
+      "salary": 70000,
+      "expenses": { "tax": 12000, "home": 12000, "car": 7000, "creditCard": 2500, "living": 14000, "other": 4000 },
+      "perChild": 4000,
+      "liabilities": { "homeLoan": 2400000, "carLoan": 550000, "creditCard": 75000, "studentLoan": 250000 },
+      "startCash": 20000
+    },
+    {
+      "id": "teacher",
+      "name": "ครู",
+      "nameEn": "Teacher",
+      "image": "assets/characters/teacher.png",
+      "color": "#27ae60",
+      "desc": "เงินเดือนไม่สูง แต่ค่าใช้จ่ายต่ำและมั่นคง ทุกบาทที่ลงทุนมีความหมาย",
+      "salary": 35000,
+      "expenses": { "tax": 3000, "home": 6000, "car": 4000, "creditCard": 1500, "living": 9000, "other": 3000 },
+      "perChild": 3000,
+      "liabilities": { "homeLoan": 1200000, "carLoan": 300000, "creditCard": 45000, "studentLoan": 150000 },
+      "startCash": 12000
+    },
+    {
+      "id": "business",
+      "name": "นักธุรกิจ",
+      "nameEn": "Business Owner",
+      "image": "assets/characters/business.png",
+      "color": "#8e44ad",
+      "desc": "เงินสดเริ่มต้นเยอะ กล้าได้กล้าเสีย เหมาะกับการคว้าดีลใหญ่",
+      "salary": 90000,
+      "expenses": { "tax": 18000, "home": 14000, "car": 8000, "creditCard": 5000, "living": 17000, "other": 5000 },
+      "perChild": 5000,
+      "liabilities": { "homeLoan": 2800000, "carLoan": 650000, "creditCard": 200000, "studentLoan": 0 },
+      "startCash": 40000
+    },
+    {
+      "id": "nurse",
+      "name": "พยาบาล",
+      "nameEn": "Nurse",
+      "image": "assets/characters/nurse.png",
+      "color": "#1abc9c",
+      "desc": "ทำงานหนัก cashflow ตึงมือ ต้องบริหารทุกบาทอย่างรอบคอบเพื่อหลุดวงเวียน",
+      "salary": 32000,
+      "expenses": { "tax": 2500, "home": 5500, "car": 3500, "creditCard": 1500, "living": 8500, "other": 2500 },
+      "perChild": 2800,
+      "liabilities": { "homeLoan": 1100000, "carLoan": 280000, "creditCard": 40000, "studentLoan": 120000 },
+      "startCash": 10000
+    },
+    {
+      "id": "driver",
+      "name": "คนขับรถ",
+      "nameEn": "Driver",
+      "image": "assets/characters/driver.png",
+      "color": "#34495e",
+      "desc": "รายได้น้อยที่สุดและหนี้น้อยที่สุด ความได้เปรียบคือค่าใช้จ่ายต่ำ ขอแค่มีโอกาส",
+      "salary": 20000,
+      "expenses": { "tax": 800, "home": 4000, "car": 0, "creditCard": 1200, "living": 7000, "other": 2000 },
+      "perChild": 2500,
+      "liabilities": { "homeLoan": 600000, "carLoan": 0, "creditCard": 30000, "studentLoan": 0 },
+      "startCash": 6000
+    },
+    {
+      "id": "programmer",
+      "name": "โปรแกรมเมอร์",
+      "nameEn": "Programmer",
+      "image": "assets/characters/programmer.png",
+      "color": "#3498db",
+      "desc": "รายได้ดี เรียนรู้ไว เข้าใจการลงทุนสินทรัพย์ดิจิทัลและหุ้นเทคโนโลยี",
+      "salary": 65000,
+      "expenses": { "tax": 10000, "home": 11000, "car": 6000, "creditCard": 2500, "living": 13000, "other": 3500 },
+      "perChild": 3500,
+      "liabilities": { "homeLoan": 2200000, "carLoan": 500000, "creditCard": 60000, "studentLoan": 200000 },
+      "startCash": 22000
+    },
+    {
+      "id": "investor",
+      "name": "นักลงทุน",
+      "nameEn": "Investor",
+      "image": "assets/characters/investor.png",
+      "color": "#d4af37",
+      "desc": "เงินเดือนทางตรงน้อย แต่เริ่มเกมพร้อมสินทรัพย์ที่สร้าง passive income — ใกล้อิสรภาพที่สุด",
+      "salary": 25000,
+      "expenses": { "tax": 4000, "home": 8000, "car": 5000, "creditCard": 2000, "living": 11000, "other": 3000 },
+      "perChild": 4000,
+      "liabilities": { "homeLoan": 1600000, "carLoan": 400000, "creditCard": 50000, "studentLoan": 0 },
+      "startCash": 50000,
+      "startAssets": [
+        { "name": "คอนโดปล่อยเช่า (รัชดา)", "type": "realestate", "value": 1500000, "cashflow": 8000, "downPayment": 300000, "mortgage": 1200000 },
+        { "name": "พอร์ตหุ้นปันผล SET50", "type": "stock", "value": 600000, "cashflow": 7000, "shares": 6000, "pricePerShare": 100 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "_schema": {
+    "card": "{ id, title, text, image?, effect }",
+    "effect.action": {
+      "stock":        "ซื้อหุ้น/สินทรัพย์ราคาต่อหน่วย — { symbol, price, dividend(ต่อหน่วย/เดือน), tradable:true }",
+      "realestate":   "ซื้ออสังหา — { name, price, downPayment, mortgage, cashflow }",
+      "business":     "ซื้อธุรกิจ — { name, price, downPayment, cashflow }",
+      "bigdeal":      "ดีลใหญ่ Loop2 — เหมือน realestate/business แต่ใหญ่",
+      "expense":      "จ่ายเงินก้อน — { amount, perChild?(จ่ายเพิ่มต่อบุตร), requireChild? }",
+      "marketSell":   "เสนอราคาขายสินทรัพย์ — { assetType, match?(ชื่อ/symbol), pricePerUnit?, multiplier? }",
+      "cash":         "ได้/เสียเงินสดทันที — { amount (ลบ=เสีย) }",
+      "salary":       "เงินเดือนเปลี่ยน — { delta }",
+      "child":        "จำนวนบุตรเปลี่ยน — { delta }",
+      "expenseLine":  "ค่าใช้จ่ายประจำเปลี่ยน — { key, delta }"
+    }
+  },
+
+  "opportunity": [
+    { "id": "op_condo_bts", "title": "คอนโดสตูดิโอ ติด BTS", "text": "คอนโดมือสองใกล้รถไฟฟ้า ทำเลปล่อยเช่าง่าย ผู้เช่าจองยาว",
+      "effect": { "action": "realestate", "name": "คอนโด BTS", "price": 1200000, "downPayment": 200000, "mortgage": 1000000, "cashflow": 3500 } },
+    { "id": "op_townhouse", "title": "ทาวน์เฮาส์มือสอง", "text": "บ้านมือสองสภาพดีในหมู่บ้านชานเมือง ปล่อยเช่าให้ครอบครัวเล็ก",
+      "effect": { "action": "realestate", "name": "ทาวน์เฮาส์", "price": 1800000, "downPayment": 250000, "mortgage": 1550000, "cashflow": 4000 } },
+    { "id": "op_dorm", "title": "หอพักนักศึกษา 4 ห้อง", "text": "ตึกเล็กใกล้มหาวิทยาลัย เต็มทุกห้องตลอดปีการศึกษา ROI สูง",
+      "effect": { "action": "realestate", "name": "หอพัก 4 ห้อง", "price": 900000, "downPayment": 180000, "mortgage": 720000, "cashflow": 5000 } },
+    { "id": "op_land", "title": "ที่ดินเปล่าชานเมือง", "text": "ที่ดินติดถนนตัดใหม่ ยังไม่มีรายได้ แต่รอราคาขึ้นเก็งกำไร",
+      "effect": { "action": "realestate", "name": "ที่ดินเปล่า", "price": 500000, "downPayment": 500000, "mortgage": 0, "cashflow": 0 } },
+    { "id": "op_shophouse", "title": "ตึกแถวเยาวราช", "text": "ตึกแถวย่านการค้าเก่าแก่ ชั้นล่างเปิดร้าน ชั้นบนปล่อยเช่า",
+      "effect": { "action": "realestate", "name": "ตึกแถวเยาวราช", "price": 3500000, "downPayment": 500000, "mortgage": 3000000, "cashflow": 8000 } },
+
+    { "id": "op_bubbletea", "title": "แฟรนไชส์ชานมไข่มุก", "text": "แบรนด์กำลังฮิต ทำเลในห้าง คนต่อคิวยาว แต่ค่าวัตถุดิบผันผวน",
+      "effect": { "action": "business", "name": "ร้านชานมไข่มุก", "price": 250000, "downPayment": 250000, "cashflow": 6000 } },
+    { "id": "op_taobin", "title": "ตู้เต่าบิน (กาแฟอัตโนมัติ)", "text": "ตู้ขายเครื่องดื่มอัตโนมัติ วางหน้าออฟฟิศ ขายได้ 24 ชม. ไม่ต้องจ้างคน",
+      "effect": { "action": "business", "name": "ตู้เต่าบิน", "price": 120000, "downPayment": 120000, "cashflow": 3000 } },
+    { "id": "op_moopping", "title": "รถเข็นหมูปิ้ง", "text": "ทุนน้อย คืนทุนไว ขายเช้า-เย็นหน้าปากซอย ลูกค้าประจำแน่น",
+      "effect": { "action": "business", "name": "รถเข็นหมูปิ้ง", "price": 30000, "downPayment": 30000, "cashflow": 2500 } },
+    { "id": "op_laundry", "title": "ร้านสะดวกซัก", "text": "ตู้ซักผ้าหยอดเหรียญ 6 เครื่อง ในย่านหอพัก ดูแลง่าย รายได้สม่ำเสมอ",
+      "effect": { "action": "business", "name": "ร้านสะดวกซัก", "price": 400000, "downPayment": 400000, "cashflow": 7000 } },
+    { "id": "op_durian", "title": "สวนทุเรียนภาคตะวันออก", "text": "ร่วมลงทุนสวนทุเรียนหมอนทอง รายได้ตามฤดูกาล ส่งออกจีน",
+      "effect": { "action": "business", "name": "สวนทุเรียน", "price": 800000, "downPayment": 800000, "cashflow": 9000 } },
+
+    { "id": "op_ptt", "title": "หุ้น ปตท. (PTT)", "text": "หุ้นพลังงานพื้นฐานแข็งแกร่ง ปันผลสม่ำเสมอ เหมาะถือยาว",
+      "effect": { "action": "stock", "symbol": "PTT", "price": 35, "dividend": 0.2, "tradable": true } },
+    { "id": "op_cpall", "title": "หุ้น CPALL (เซเว่น)", "text": "เจ้าของร้านสะดวกซื้ออันดับ 1 เติบโตตามการบริโภค",
+      "effect": { "action": "stock", "symbol": "CPALL", "price": 60, "dividend": 0.3, "tradable": true } },
+    { "id": "op_set50", "title": "กองทุนรวม SET50 Index", "text": "ลงทุนหุ้นใหญ่ 50 ตัวในกองเดียว กระจายความเสี่ยง ค่าธรรมเนียมต่ำ",
+      "effect": { "action": "stock", "symbol": "SET50", "price": 100, "dividend": 0.5, "tradable": true } },
+    { "id": "op_gold", "title": "ทองคำแท่ง 96.5%", "text": "สินทรัพย์ปลอดภัยยามวิกฤต ราคาผันผวนตามตลาดโลก ไม่มีปันผล",
+      "effect": { "action": "stock", "symbol": "GOLD", "price": 2000, "dividend": 0, "tradable": true } },
+    { "id": "op_crypto", "title": "บิตคอยน์ (BTC)", "text": "สินทรัพย์ดิจิทัลความเสี่ยงสูง ราคาเหวี่ยงแรง กำไรงามหรือเจ็บหนัก",
+      "effect": { "action": "stock", "symbol": "BTC", "price": 1000, "dividend": 0, "tradable": true } }
+  ],
+
+  "expense": [
+    { "id": "ex_car", "title": "รถเสียกลางทาง", "text": "เครื่องยนต์มีปัญหา ต้องยกเข้าอู่ใหญ่", "effect": { "action": "expense", "amount": 8000 } },
+    { "id": "ex_hospital", "title": "ค่ารักษาพยาบาล", "text": "ป่วยกะทันหันต้องนอนโรงพยาบาล 2 คืน", "effect": { "action": "expense", "amount": 15000 } },
+    { "id": "ex_phone", "title": "มือถือพัง ต้องซื้อใหม่", "text": "ทำตกน้ำ จอแตก ซ่อมไม่คุ้ม ซื้อเครื่องใหม่", "effect": { "action": "expense", "amount": 20000 } },
+    { "id": "ex_dentist", "title": "ทำฟัน", "text": "ปวดฟันคุด ต้องผ่าและครอบฟัน", "effect": { "action": "expense", "amount": 6000 } },
+    { "id": "ex_appliance", "title": "แอร์/ตู้เย็นเสีย", "text": "เครื่องใช้ไฟฟ้าหมดอายุพร้อมกัน ต้องเปลี่ยน", "effect": { "action": "expense", "amount": 9000 } },
+    { "id": "ex_fine", "title": "ใบสั่งจราจร", "text": "ขับเร็วเกินกำหนด โดนกล้องจับ", "effect": { "action": "expense", "amount": 2000 } },
+    { "id": "ex_tax", "title": "ภาษีย้อนหลัง", "text": "สรรพากรเรียกเก็บภาษีปีก่อนเพิ่ม", "effect": { "action": "expense", "amount": 12000 } },
+    { "id": "ex_gift", "title": "ซองงานแต่ง/งานบวช", "text": "เพื่อนสนิทแต่งงานพร้อมกัน 3 คู่ในเดือนเดียว", "effect": { "action": "expense", "amount": 4500 } },
+    { "id": "ex_tuition", "title": "ค่าเทอมลูก", "text": "เปิดเทอมใหม่ ค่าเทอมและชุดนักเรียน (จ่ายตามจำนวนบุตร)", "effect": { "action": "expense", "amount": 0, "perChild": 12000, "requireChild": true } },
+    { "id": "ex_pet", "title": "สัตว์เลี้ยงป่วย", "text": "น้องหมาต้องผ่าตัดด่วนที่คลินิก", "effect": { "action": "expense", "amount": 7000 } }
+  ],
+
+  "market": [
+    { "id": "mk_realboom", "title": "อสังหาบูม! ราคาที่ดินพุ่ง", "text": "ตลาดอสังหาคึกคัก มีผู้เสนอซื้ออสังหาทุกประเภทในราคา +25%",
+      "effect": { "action": "marketSell", "assetType": "realestate", "multiplier": 1.25 } },
+    { "id": "mk_landbuyer", "title": "นายทุนกว้านซื้อที่ดิน", "text": "โครงการรถไฟฟ้าสายใหม่ทำให้ที่ดินเปล่าราคาพุ่ง 2 เท่า",
+      "effect": { "action": "marketSell", "assetType": "realestate", "match": "ที่ดินเปล่า", "multiplier": 2.0 } },
+    { "id": "mk_setrally", "title": "ตลาดหุ้นทะยาน SET ทำจุดสูงสุด", "text": "ต่างชาติไหลเข้า หุ้นไทยพุ่งแรง ขายหุ้นได้ราคา +40%",
+      "effect": { "action": "marketSell", "assetType": "stock", "multiplier": 1.4 } },
+    { "id": "mk_goldup", "title": "ทองคำทำราคาสูงสุดเป็นประวัติการณ์", "text": "ความไม่แน่นอนโลกดันราคาทอง ขายทองได้กำไรงาม +30%",
+      "effect": { "action": "marketSell", "assetType": "stock", "match": "GOLD", "multiplier": 1.3 } },
+    { "id": "mk_btcmoon", "title": "บิตคอยน์ทะลุดาวอังคาร", "text": "กระแสคริปโตกลับมา BTC พุ่ง 80% ใครถืออยู่รีบพิจารณาขาย",
+      "effect": { "action": "marketSell", "assetType": "stock", "match": "BTC", "multiplier": 1.8 } },
+    { "id": "mk_dividend", "title": "ฤดูจ่ายปันผล", "text": "บริษัทจดทะเบียนประกาศจ่ายปันผลพิเศษให้ผู้ถือหุ้นทุกคน",
+      "effect": { "action": "dividendBonus", "perShare": 0.5 } },
+    { "id": "mk_crash", "title": "วิกฤตเศรษฐกิจ ตลาดร่วง", "text": "ฟองสบู่แตก ทุกคนที่กู้เงินเยอะต้องจ่ายดอกเบี้ยเพิ่ม 5,000 บาท",
+      "effect": { "action": "cash", "amount": -5000, "applyTo": "all" } },
+    { "id": "mk_renterboom", "title": "ผู้เช่าล้นตลาด ค่าเช่าขึ้น", "text": "ความต้องการเช่าสูงขึ้น อสังหาทุกหลังของคุณมี cashflow เพิ่ม +500/หลัง",
+      "effect": { "action": "cashflowBoost", "assetType": "realestate", "perAsset": 500 } }
+  ],
+
+  "life": [
+    { "id": "lf_marry", "title": "แต่งงาน 💍", "text": "ลงหลักปักฐานกับคนรู้ใจ ได้เงินขวัญถุงจากญาติ แต่ค่าใช้จ่ายครอบครัวก็เพิ่ม",
+      "effect": [ { "action": "cash", "amount": 30000 }, { "action": "expenseLine", "key": "living", "delta": 3000 } ] },
+    { "id": "lf_child1", "title": "มีลูกคนแรก 👶", "text": "ครอบครัวอบอุ่นขึ้น แต่ค่าใช้จ่ายเลี้ยงดูเริ่มต้นแล้ว",
+      "effect": { "action": "child", "delta": 1 } },
+    { "id": "lf_twins", "title": "ได้ลูกแฝด! 👶👶", "text": "เซอร์ไพรส์สองเด้ง ค่าใช้จ่ายเลี้ยงดูเพิ่มเป็นเท่าตัว",
+      "effect": { "action": "child", "delta": 2 } },
+    { "id": "lf_promote", "title": "ได้เลื่อนตำแหน่ง 🎉", "text": "ผลงานเข้าตาเจ้านาย เงินเดือนปรับขึ้น",
+      "effect": { "action": "salary", "delta": 5000 } },
+    { "id": "lf_inherit", "title": "ได้รับมรดก", "text": "ญาติผู้ใหญ่ทิ้งมรดกก้อนหนึ่งไว้ให้",
+      "effect": { "action": "cash", "amount": 50000 } },
+    { "id": "lf_layoff", "title": "ถูกพักงานชั่วคราว", "text": "บริษัทปรับโครงสร้าง ต้องหยุดงานไม่ได้เงิน 1 รอบ และมีค่าใช้จ่ายระหว่างหางาน",
+      "effect": { "action": "cash", "amount": -8000 } },
+    { "id": "lf_newjob", "title": "ย้ายงานใหม่ เงินเดือนดีกว่าเดิม", "text": "บริษัทคู่แข่งดึงตัวไปด้วยข้อเสนอที่ดีกว่า",
+      "effect": { "action": "salary", "delta": 8000 } },
+    { "id": "lf_health", "title": "หันมาดูแลสุขภาพ", "text": "เริ่มออกกำลังกาย ค่าใช้จ่ายฟิตเนส/อาหารคลีนเพิ่มขึ้นเล็กน้อยแต่คุ้ม",
+      "effect": { "action": "expenseLine", "key": "living", "delta": 1500 } }
+  ],
+
+  "luck": [
+    { "id": "lk_lotto", "title": "ถูกหวยเลขท้าย 2 ตัว 🎯", "text": "เลขเด็ดงวดนี้มาจริง!", "effect": { "action": "cash", "amount": 6000 } },
+    { "id": "lk_wallet", "title": "เก็บกระเป๋าเงินได้", "text": "เจ้าของไม่มารับ ตำรวจให้เก็บไว้ตามกฎหมาย", "effect": { "action": "cash", "amount": 2000 } },
+    { "id": "lk_bonus", "title": "โบนัสกลางปี 💵", "text": "บริษัทกำไรดี แจกโบนัสพิเศษให้พนักงาน", "effect": { "action": "cash", "amount": 25000 } },
+    { "id": "lk_cashback", "title": "เงินคืนภาษี + แคชแบ็ก", "text": "ยื่นภาษีลดหย่อนเต็มสิทธิ ได้เงินคืนก้อนโต", "effect": { "action": "cash", "amount": 9000 } },
+    { "id": "lk_scam", "title": "โดนมิจฉาชีพหลอกโอน 😱", "text": "หลงเชื่อ SMS ปลอม กดลิงก์โอนเงินออกไป", "effect": { "action": "cash", "amount": -10000 } },
+    { "id": "lk_ponzi", "title": "เพื่อนชวนลงแชร์ลูกโซ่", "text": "ผลตอบแทนเวอร์เกินจริง สุดท้ายเจ้ามือเชิด", "effect": { "action": "cash", "amount": -12000 } },
+    { "id": "lk_phone_lost", "title": "ทำกระเป๋าเงินหาย", "text": "ลืมไว้บนรถเมล์ ตามคืนไม่ได้", "effect": { "action": "cash", "amount": -3000 } },
+    { "id": "lk_gift", "title": "ได้ของขวัญจับฉลาก 🎁", "text": "งานปีใหม่บริษัท จับได้รางวัลใหญ่ ขายต่อได้เงิน", "effect": { "action": "cash", "amount": 4000 } }
+  ],
+
+  "bigdeal": [
+    { "id": "bd_apartment", "title": "อพาร์ตเมนต์ 20 ห้อง", "text": "ตึกให้เช่าทั้งหลังย่านนิคมอุตสาหกรรม ผู้เช่าเป็นพนักงานโรงงาน เต็มตลอดปี",
+      "effect": { "action": "bigdeal", "name": "อพาร์ตเมนต์ 20 ห้อง", "subtype": "realestate", "price": 8000000, "downPayment": 1500000, "mortgage": 6500000, "cashflow": 40000 } },
+    { "id": "bd_hotel", "title": "โรงแรมบูทีค ภูเก็ต", "text": "โรงแรมเล็กริมหาด รายได้จากนักท่องเที่ยวต่างชาติ พีคช่วงไฮซีซั่น",
+      "effect": { "action": "bigdeal", "name": "โรงแรมบูทีค", "subtype": "business", "price": 12000000, "downPayment": 2500000, "mortgage": 9500000, "cashflow": 60000 } },
+    { "id": "bd_franchise", "title": "เหมาแฟรนไชส์ 5 สาขา", "text": "ซื้อสิทธิ์แบรนด์อาหารดังพร้อมเปิด 5 สาขาทั่วกรุงเทพ มีทีมบริหารให้",
+      "effect": { "action": "bigdeal", "name": "แฟรนไชส์ 5 สาขา", "subtype": "business", "price": 5000000, "downPayment": 1000000, "mortgage": 4000000, "cashflow": 35000 } },
+    { "id": "bd_warehouse", "title": "คลังสินค้าให้เช่า", "text": "โกดังขนาดใหญ่ติดถนนวงแหวน เซ็นสัญญาเช่ายาว 10 ปีกับบริษัทโลจิสติกส์",
+      "effect": { "action": "bigdeal", "name": "คลังสินค้า", "subtype": "realestate", "price": 6000000, "downPayment": 1200000, "mortgage": 4800000, "cashflow": 30000 } },
+    { "id": "bd_reit", "title": "กองทรัสต์ฯ อสังหา (REIT)", "text": "ลงทุนกอง REIT ห้างค้าปลีกชั้นนำ จ่ายปันผลสม่ำเสมอ สภาพคล่องสูง",
+      "effect": { "action": "bigdeal", "name": "กอง REIT", "subtype": "stock", "price": 2000000, "downPayment": 2000000, "mortgage": 0, "cashflow": 12000 } },
+    { "id": "bd_solar", "title": "โซลาร์ฟาร์ม", "text": "ร่วมทุนโรงไฟฟ้าพลังงานแสงอาทิตย์ ขายไฟเข้าระบบ สัญญายาวกับการไฟฟ้า",
+      "effect": { "action": "bigdeal", "name": "โซลาร์ฟาร์ม", "subtype": "business", "price": 4500000, "downPayment": 900000, "mortgage": 3600000, "cashflow": 28000 } },
+    { "id": "bd_ipo", "title": "หุ้น IPO บริษัทเทคโนโลยี", "text": "บริษัทเทคไทยเข้าตลาดหลักทรัพย์ จองซื้อหุ้น IPO ก่อนใคร โอกาสกำไรเด้ง",
+      "effect": { "action": "bigdeal", "name": "หุ้น IPO เทค", "subtype": "stock", "price": 3000000, "downPayment": 3000000, "mortgage": 0, "cashflow": 15000 } }
+  ]
+}

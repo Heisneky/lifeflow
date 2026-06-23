@@ -1,0 +1,66 @@
+{
+  "_comment": "กระดาน 2 วง. Loop 1 'วงเวียนชีวิต' 24 ช่องวงกลม. Loop 2 'เส้นทางอิสระ' เส้นทางสู่เป้าหมาย. type ใช้จับคู่กับ logic ใน game.js และเด็คการ์ดใน cards.json",
+  "_tileTypes": {
+    "start": "จุดเริ่มต้น — ผ่าน/แตะ รับเงินเดือน",
+    "payday": "รับเงินเดือน — รับ cashflow สุทธิประจำเดือน",
+    "opportunity": "โอกาส — จับการ์ดลงทุน (หุ้น/อสังหา/ธุรกิจ)",
+    "expense": "ค่าใช้จ่ายพิเศษ — จับการ์ดรายจ่ายฉุกเฉิน",
+    "market": "ตลาด — เหตุการณ์ตลาด ขายสินทรัพย์ได้/ราคาขึ้นลง",
+    "life": "เหตุการณ์ชีวิต — แต่งงาน มีลูก ฯลฯ",
+    "deal": "ดีลระหว่างผู้เล่น — เปิดให้กู้ยืม/ซื้อขายกันเอง",
+    "luck": "ลุ้นโชค — การ์ดดวง โบนัส/เคราะห์",
+    "rest": "พักรอบ — งดเล่น 1 ตา"
+  },
+  "loop1": {
+    "id": "loop1",
+    "name": "วงเวียนชีวิต",
+    "shape": "circle",
+    "radius": 9,
+    "tiles": [
+      { "index": 0,  "type": "start",       "name": "จุดเริ่มต้น",        "icon": "🏁" },
+      { "index": 1,  "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 2,  "type": "expense",     "name": "ค่าใช้จ่ายพิเศษ",     "icon": "💸" },
+      { "index": 3,  "type": "market",      "name": "ตลาด",              "icon": "📈" },
+      { "index": 4,  "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 5,  "type": "luck",        "name": "ลุ้นโชค",            "icon": "🍀" },
+      { "index": 6,  "type": "payday",      "name": "รับเงินเดือน",       "icon": "💰" },
+      { "index": 7,  "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 8,  "type": "life",        "name": "เหตุการณ์ชีวิต",      "icon": "🎭" },
+      { "index": 9,  "type": "deal",        "name": "ดีลผู้เล่น",          "icon": "🤝" },
+      { "index": 10, "type": "expense",     "name": "ค่าใช้จ่ายพิเศษ",     "icon": "💸" },
+      { "index": 11, "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 12, "type": "market",      "name": "ตลาด",              "icon": "📈" },
+      { "index": 13, "type": "rest",        "name": "พักรอบ",            "icon": "☕" },
+      { "index": 14, "type": "life",        "name": "เหตุการณ์ชีวิต",      "icon": "🎭" },
+      { "index": 15, "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 16, "type": "expense",     "name": "ค่าใช้จ่ายพิเศษ",     "icon": "💸" },
+      { "index": 17, "type": "luck",        "name": "ลุ้นโชค",            "icon": "🍀" },
+      { "index": 18, "type": "payday",      "name": "รับเงินเดือน",       "icon": "💰" },
+      { "index": 19, "type": "market",      "name": "ตลาด",              "icon": "📈" },
+      { "index": 20, "type": "opportunity", "name": "โอกาส",             "icon": "💡" },
+      { "index": 21, "type": "deal",        "name": "ดีลผู้เล่น",          "icon": "🤝" },
+      { "index": 22, "type": "life",        "name": "เหตุการณ์ชีวิต",      "icon": "🎭" },
+      { "index": 23, "type": "expense",     "name": "ค่าใช้จ่ายพิเศษ",     "icon": "💸" }
+    ]
+  },
+  "loop2": {
+    "id": "loop2",
+    "name": "เส้นทางอิสระ",
+    "shape": "path",
+    "_comment": "เข้าได้เมื่อ passiveIncome > totalExpenses. ช่องสุดท้าย type=goal ผู้ถึงก่อน = ชนะ",
+    "tiles": [
+      { "index": 0,  "type": "start",       "name": "ประตูสู่อิสรภาพ",     "icon": "🚪" },
+      { "index": 1,  "type": "bigdeal",     "name": "ดีลใหญ่",            "icon": "🏢" },
+      { "index": 2,  "type": "payday",      "name": "รับ Passive Income", "icon": "💎" },
+      { "index": 3,  "type": "luck",        "name": "ลุ้นโชค",            "icon": "🍀" },
+      { "index": 4,  "type": "bigdeal",     "name": "ดีลใหญ่",            "icon": "🏢" },
+      { "index": 5,  "type": "charity",     "name": "การกุศล",           "icon": "❤️" },
+      { "index": 6,  "type": "payday",      "name": "รับ Passive Income", "icon": "💎" },
+      { "index": 7,  "type": "market",      "name": "ตลาดใหญ่",          "icon": "📊" },
+      { "index": 8,  "type": "bigdeal",     "name": "ดีลใหญ่",            "icon": "🏢" },
+      { "index": 9,  "type": "luck",        "name": "ลุ้นโชค",            "icon": "🍀" },
+      { "index": 10, "type": "payday",      "name": "รับ Passive Income", "icon": "💎" },
+      { "index": 11, "type": "goal",        "name": "เป้าหมายอิสรภาพ",     "icon": "🏆" }
+    ]
+  }
+}

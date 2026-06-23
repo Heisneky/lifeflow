@@ -1,0 +1,23 @@
+{
+  "name": "cashflow-game",
+  "version": "1.0.0",
+  "description": "เส้นทางอิสระ - เกมกระดานการเงินแนว Cashflow (Multiplayer, Pixel Art)",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "cashflow",
+    "boardgame",
+    "multiplayer",
+    "websocket",
+    "thai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
